@@ -1,5 +1,7 @@
 # 動画の道具箱 · Dougabako Inspect
 
+[VS Code 拡張機能と字幕の修正例](https://dougabako.com/developers/#vscode) · [Marketplace](https://marketplace.visualstudio.com/items?itemName=dougabako.dougabako-inspect)
+
 [English](README.md) · [開発者ガイド](https://dougabako.com/developers/?utm_source=github&utm_medium=referral&utm_campaign=inspect_docs) · [配布ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip) · [サンプルを試す](https://github.com/Dougabako/inspect/blob/main/examples/README.ja.md)
 
 公開前の動画に使う字幕、概要欄のチャプター、納品リストをまとめて検品します。ローカル版は Node.js **22.12以降**で動作し、追加ライブラリやAPIキーは不要です。
