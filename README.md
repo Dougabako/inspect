@@ -4,6 +4,10 @@
 
 Catch overlapping SRT or WebVTT cues, short chapters and missing delivery files before publishing. Run locally as a CLI, a JavaScript module or an MCP server over stdio. The checker needs Node.js **22.12+**, no API key and no dependencies.
 
+![A 0.3-second subtitle overlap, a nine-second final chapter and a missing cover image all clear after the input is corrected](./inspect-demo.gif)
+
+This animation compares the CLI results for [example.json](example.json) and [fixed.json](fixed.json). Moving the second subtitle 0.3 seconds later, starting the last chapter one second earlier and adding `cover.jpg` to the delivery list clears all three findings.
+
 ## Try it with npm
 
 [npm package](https://www.npmjs.com/package/dougabako-inspect) · [GitHub](https://github.com/Dougabako/inspect)
