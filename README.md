@@ -1,6 +1,6 @@
 # Dougabako Inspect
 
-[日本語](https://github.com/Dougabako/inspect/blob/main/README.ja.md) · [Developer guide](https://dougabako.com/en/developers/?utm_source=github&utm_medium=referral&utm_campaign=inspect_docs) · [Download ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
+[日本語](https://github.com/Dougabako/inspect/blob/main/README.ja.md) · [Developer guide](https://dougabako.com/en/developers/?utm_source=github&utm_medium=referral&utm_campaign=inspect_docs) · [Download ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip) · [Runnable examples](https://github.com/Dougabako/inspect/tree/main/examples)
 
 Catch overlapping SRT or WebVTT cues, short chapters and missing delivery files before publishing. Run locally as a CLI, a JavaScript module or an MCP server over stdio. The checker needs Node.js **22.12+**, no API key and no dependencies.
 
