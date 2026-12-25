@@ -1,0 +1,315 @@
+{
+  "tokenizer": "gpt-tokenizer@4.1.2",
+  "before": "Raw synthetic SRT, LF",
+  "after": "Compact report JSON, first 30 findings at most",
+  "results": [
+    {
+      "lang": "ja",
+      "cues": 2,
+      "errors": 1,
+      "shown": 1,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 166,
+        "after": 266,
+        "reductionPct": -60.24
+      },
+      "o200k_base": {
+        "before": 66,
+        "after": 73,
+        "reductionPct": -10.61
+      },
+      "cl100k_base": {
+        "before": 78,
+        "after": 81,
+        "reductionPct": -3.85
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 20,
+      "errors": 0,
+      "shown": 0,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 1644,
+        "after": 125,
+        "reductionPct": 92.4
+      },
+      "o200k_base": {
+        "before": 634,
+        "after": 41,
+        "reductionPct": 93.53
+      },
+      "cl100k_base": {
+        "before": 738,
+        "after": 41,
+        "reductionPct": 94.44
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 20,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 1644,
+        "after": 557,
+        "reductionPct": 66.12
+      },
+      "o200k_base": {
+        "before": 634,
+        "after": 135,
+        "reductionPct": 78.71
+      },
+      "cl100k_base": {
+        "before": 738,
+        "after": 161,
+        "reductionPct": 78.18
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 120,
+      "errors": 0,
+      "shown": 0,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 9935,
+        "after": 127,
+        "reductionPct": 98.72
+      },
+      "o200k_base": {
+        "before": 3804,
+        "after": 41,
+        "reductionPct": 98.92
+      },
+      "cl100k_base": {
+        "before": 4428,
+        "after": 41,
+        "reductionPct": 99.07
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 120,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 9935,
+        "after": 562,
+        "reductionPct": 94.34
+      },
+      "o200k_base": {
+        "before": 3804,
+        "after": 135,
+        "reductionPct": 96.45
+      },
+      "cl100k_base": {
+        "before": 4428,
+        "after": 161,
+        "reductionPct": 96.36
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 120,
+      "errors": 40,
+      "shown": 30,
+      "truncated": true,
+      "utf8Bytes": {
+        "before": 9935,
+        "after": 4469,
+        "reductionPct": 55.02
+      },
+      "o200k_base": {
+        "before": 3804,
+        "after": 972,
+        "reductionPct": 74.45
+      },
+      "cl100k_base": {
+        "before": 4428,
+        "after": 1241,
+        "reductionPct": 71.97
+      }
+    },
+    {
+      "lang": "ja",
+      "cues": 360,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 30023,
+        "after": 564,
+        "reductionPct": 98.12
+      },
+      "o200k_base": {
+        "before": 11412,
+        "after": 137,
+        "reductionPct": 98.8
+      },
+      "cl100k_base": {
+        "before": 13284,
+        "after": 163,
+        "reductionPct": 98.77
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 2,
+      "errors": 1,
+      "shown": 1,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 146,
+        "after": 216,
+        "reductionPct": -47.95
+      },
+      "o200k_base": {
+        "before": 57,
+        "after": 61,
+        "reductionPct": -7.02
+      },
+      "cl100k_base": {
+        "before": 57,
+        "after": 60,
+        "reductionPct": -5.26
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 20,
+      "errors": 0,
+      "shown": 0,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 1510,
+        "after": 125,
+        "reductionPct": 91.72
+      },
+      "o200k_base": {
+        "before": 568,
+        "after": 41,
+        "reductionPct": 92.78
+      },
+      "cl100k_base": {
+        "before": 568,
+        "after": 41,
+        "reductionPct": 92.78
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 20,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 1510,
+        "after": 407,
+        "reductionPct": 73.05
+      },
+      "o200k_base": {
+        "before": 568,
+        "after": 99,
+        "reductionPct": 82.57
+      },
+      "cl100k_base": {
+        "before": 568,
+        "after": 98,
+        "reductionPct": 82.75
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 120,
+      "errors": 0,
+      "shown": 0,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 9131,
+        "after": 127,
+        "reductionPct": 98.61
+      },
+      "o200k_base": {
+        "before": 3408,
+        "after": 41,
+        "reductionPct": 98.8
+      },
+      "cl100k_base": {
+        "before": 3408,
+        "after": 41,
+        "reductionPct": 98.8
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 120,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 9131,
+        "after": 412,
+        "reductionPct": 95.49
+      },
+      "o200k_base": {
+        "before": 3408,
+        "after": 99,
+        "reductionPct": 97.1
+      },
+      "cl100k_base": {
+        "before": 3408,
+        "after": 98,
+        "reductionPct": 97.12
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 120,
+      "errors": 40,
+      "shown": 30,
+      "truncated": true,
+      "utf8Bytes": {
+        "before": 9131,
+        "after": 2969,
+        "reductionPct": 67.48
+      },
+      "o200k_base": {
+        "before": 3408,
+        "after": 612,
+        "reductionPct": 82.04
+      },
+      "cl100k_base": {
+        "before": 3408,
+        "after": 611,
+        "reductionPct": 82.07
+      }
+    },
+    {
+      "lang": "en",
+      "cues": 360,
+      "errors": 3,
+      "shown": 3,
+      "truncated": false,
+      "utf8Bytes": {
+        "before": 27611,
+        "after": 414,
+        "reductionPct": 98.5
+      },
+      "o200k_base": {
+        "before": 10224,
+        "after": 101,
+        "reductionPct": 99.01
+      },
+      "cl100k_base": {
+        "before": 10224,
+        "after": 100,
+        "reductionPct": 99.02
+      }
+    }
+  ]
+}
