@@ -1,6 +1,6 @@
 # 動画の道具箱 · Dougabako Inspect
 
-[English](README.md) · [開発者ガイド](https://dougabako.com/developers/) · [配布ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
+[English](README.md) · [開発者ガイド](https://dougabako.com/developers/?utm_source=github&utm_medium=referral&utm_campaign=inspect_docs) · [配布ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
 
 公開前の動画に使う字幕、概要欄のチャプター、納品リストをまとめて検品します。ローカル版は Node.js **22.12以降**で動作し、追加ライブラリやAPIキーは不要です。
 
@@ -16,6 +16,25 @@ npx --no-install dougabako-inspect --demo --ja
 ```
 
 MCPの設定には `node_modules/dougabako-inspect/dougabako.mjs` の絶対パスを使います。以下ではソース一式を使った検証手順を紹介します。
+
+## 字幕の重なりを行番号で確認する
+
+インストール後、次のコードを `check.mjs` に保存し、`node check.mjs` を実行します。2件目が1秒早く始まるため、時刻が書かれた6行目が指摘されます。
+
+```js
+import { inspectVideo } from 'dougabako-inspect'
+
+const subtitles = [
+  '1', '00:00:00,000 --> 00:00:03,000', 'A', '',
+  '2', '00:00:02,000 --> 00:00:04,000', 'B'
+].join('\n')
+const { issues } = inspectVideo({ subtitles })
+console.log(issues.map(({ code, line }) => [code, line]))
+// [ [ 'subtitle_overlap', 6 ] ]
+```
+
+- [Zenn · 直前の字幕だけでは見落とす重なりを60通りで検証](https://zenn.dev/dougabako/articles/srt-overlap-max-end)
+- [Qiita · 字幕を250ミリ秒早めても重なりが消えない理由](https://qiita.com/ship_ifitworks/items/ed05b870b6efb8dc2b48)
 
 ## 見本の3件を確認する
 
