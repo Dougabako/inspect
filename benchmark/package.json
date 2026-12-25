@@ -1,0 +1,8 @@
+{
+  "name":"dougabako-inspection-benchmark",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node measure.mjs --verify"},
+  "dependencies":{"gpt-tokenizer":"4.1.2"}
+}
