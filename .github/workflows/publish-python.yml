@@ -1,0 +1,84 @@
+name: Build and publish Dougabako Inspect for Python
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Expected release version in python/pyproject.toml"
+        type: string
+        required: true
+      publish:
+        description: "Publish to production PyPI after passing the checks"
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: dougabako-inspect-python-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Dougabako/inspect' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check project and version
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, tomllib
+          p = tomllib.loads(pathlib.Path("python/pyproject.toml").read_text())["project"]
+          if p["name"] != "dougabako-inspect" or p["version"] != os.environ["EXPECTED_VERSION"]:
+              raise SystemExit("Check the project name and version")
+          PY
+      - name: Build, validate and test both archives
+        run: |
+          python -m pip install build==1.6.1 twine==7.0.0 check-wheel-contents==0.6.3 setuptools==84.2.1 wheel==0.48.0
+          cp dougabako.py python/
+          python -m build --no-isolation --outdir "$PWD/dist" python
+          python -m twine check --strict dist/*
+          check-wheel-contents dist/*.whl
+          for file in dist/*.whl dist/*.tar.gz; do
+            runtime=$(mktemp -d)
+            python -m venv "$runtime"
+            "$runtime/bin/python" -m pip install --no-deps "$file"
+            "$runtime/bin/python" -m pip check
+            "$runtime/bin/python" -I -B -m unittest discover -s python/tests -v
+            cmp dougabako.py "$("$runtime/bin/python" -I -B -c 'import dougabako; print(dougabako.__file__)')"
+          done
+          sha256sum dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: inputs.publish && github.repository == 'Dougabako/inspect' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/dougabako-inspect/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
