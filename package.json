@@ -1,0 +1,50 @@
+{
+  "name": "dougabako-inspect",
+  "version": "1.1.0",
+  "description": "Local subtitle timing, chapter checks and video preflight. CLI, MCP server and hosted API clients.",
+  "author": "Dougabako",
+  "homepage": "https://dougabako.com/en/developers/",
+  "license": "UNLICENSED",
+  "keywords": [
+    "mcp",
+    "subtitles",
+    "srt",
+    "webvtt",
+    "video",
+    "chapters",
+    "captions"
+  ],
+  "type": "module",
+  "bin": {
+    "dougabako-inspect": "dougabako.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./inspection.mjs",
+    "./client": {
+      "types": "./client.d.ts",
+      "import": "./client.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node smoke.mjs"
+  },
+  "files": [
+    "README.md",
+    "inspection.mjs",
+    "dougabako.mjs",
+    "example.json",
+    "fixed.json",
+    "shift.json",
+    "smoke.mjs",
+    "client.mjs",
+    "client.d.ts",
+    "client.d.mts",
+    "dougabako.py",
+    "CLIENTS.md",
+    "openapi.json",
+    "Dougabako.postman_collection.json"
+  ]
+}

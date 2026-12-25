@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Dougabako Inspect",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "The GET example is public. For hosted checks, store your inspection key in Postman Vault as dougabako-key, restricted to dougabako.com. Each successful POST consumes one check. https://dougabako.com/en/developers/"
+  },
+  "item": [
+    {
+      "name": "01 · Read the example · no key",
+      "request": {
+        "method": "GET",
+        "url": "https://dougabako.com/inspect/example.json"
+      }
+    },
+    {
+      "name": "02 · Before · three findings",
+      "request": {
+        "method": "POST",
+        "url": "https://dougabako.com/api/v1/inspect",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Dougabako-Key",
+            "value": "{{vault:dougabako-key}}"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media\": {\n    \"durationSec\": 60\n  },\n  \"subtitles\": \"1\\n00:00:01,000 --> 00:00:03,000\\nStart\\n\\n2\\n00:00:02,700 --> 00:00:05,000\\nNext\",\n  \"description\": \"00:00 Intro\\n00:24 Demo\\n00:51 Recap\",\n  \"delivery\": {\n    \"required\": [\n      \"cut.mp4\",\n      \"cover.jpg\"\n    ],\n    \"present\": [\n      \"cut.mp4\"\n    ]\n  }\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Inspection complete', function () { pm.response.to.have.status(200) })",
+              "pm.test('Expected findings', function () { pm.expect(pm.response.json().summary.issueCount).to.eql(3) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · After · clean",
+      "request": {
+        "method": "POST",
+        "url": "https://dougabako.com/api/v1/inspect",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Dougabako-Key",
+            "value": "{{vault:dougabako-key}}"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media\": {\n    \"durationSec\": 60\n  },\n  \"subtitles\": \"1\\n00:00:01,000 --> 00:00:03,000\\nStart\\n\\n2\\n00:00:03,000 --> 00:00:05,000\\nNext\",\n  \"description\": \"00:00 Intro\\n00:24 Demo\\n00:50 Recap\",\n  \"delivery\": {\n    \"required\": [\n      \"cut.mp4\",\n      \"cover.jpg\"\n    ],\n    \"present\": [\n      \"cut.mp4\",\n      \"cover.jpg\"\n    ]\n  }\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Inspection complete', function () { pm.response.to.have.status(200) })",
+              "pm.test('Expected findings', function () { pm.expect(pm.response.json().summary.issueCount).to.eql(0) })"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

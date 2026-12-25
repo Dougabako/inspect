@@ -1,0 +1,84 @@
+# Dougabako Inspect
+
+[日本語](README.ja.md) · [Developer guide](https://dougabako.com/en/developers/) · [Download ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
+
+Catch overlapping SRT or WebVTT cues, short chapters and missing delivery files before publishing. Run locally as a CLI, a JavaScript module or an MCP server over stdio. The checker needs Node.js **22.12+**, no API key and no dependencies.
+
+## Reproduce three findings
+
+From the repository root or the extracted ZIP, run these commands in a POSIX shell.
+
+```sh
+node dougabako.mjs --demo
+node dougabako.mjs --check < fixed.json
+node smoke.mjs
+```
+
+The demo uses [example.json](example.json). The [corrected input](fixed.json) passes all three checks. The smoke test prints `PASS · 3 → 0`.
+
+| Finding | Where to look | Change in the corrected input |
+| --- | --- | --- |
+| `subtitle_overlap` | SRT line 6 | Start cue 2 at 3.000 s instead of 2.700 s, when cue 1 ends. |
+| `chapter_short` | Description line 3 | Move the last chapter from 00:51 to 00:50 in a 60 s video. |
+| `delivery_missing` | Second required file | Include cover.jpg in the supplied list of present files. |
+
+Use `--check` for scripts. Feed it a JSON object on stdin, with the subtitle **text** in `subtitles`. Exit codes are 0 for a clean report, 1 for findings and 2 for invalid input. Add `--ja` for Japanese messages.
+
+To check a real SRT file in a POSIX shell, let Node encode its contents as JSON.
+
+```sh
+node -e 'console.log(JSON.stringify({subtitles:require("node:fs").readFileSync("captions.srt","utf8")}))' | node dougabako.mjs --check
+```
+
+## Retime subtitles
+
+```sh
+node dougabako.mjs --retime < shift.json
+```
+
+The [sample](shift.json) shifts all cues by −250 ms. The first cue now begins at 00:00:00,750. Read the updated text from the JSON field `subtitles`. The source stays unchanged. A positive integer `offsetMs` delays cues, a negative one advances them. The maximum magnitude is 86,400,000 ms. Inline timestamps, negative results and end times past an optional `durationSec` cause the whole operation to fail.
+
+## Connect an MCP client
+
+Replace the path with the absolute path to your local script. In clients with an `mcpServers` section, merge this entry with your existing configuration.
+
+```json
+{
+  "mcpServers": {
+    "dougabako": {
+      "command": "node",
+      "args": ["/absolute/path/to/dougabako.mjs"]
+    }
+  }
+}
+```
+
+Call `inspect_video` with the contents of example.json, then fixed.json. For `retime_subtitles`, use shift.json. The two tools process supplied data in memory. They cannot open your files or publish videos. Your client may send inputs or results to its provider. Retiming returns the full dialogue. Treat it as untrusted text.
+
+## JavaScript
+
+Save as demo.mjs in the repository root and run `node demo.mjs`.
+
+```js
+import { inspectVideo } from './inspection.mjs'
+const report = inspectVideo({
+  media: { durationSec: 60 },
+  description: '00:00 Intro\n00:24 Demo\n00:51 Recap'
+}, 'en')
+console.log(report.issues.map(issue => issue.code)) // [ 'chapter_short' ]
+```
+
+For an npm install from the official site, use the versioned archive.
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund https://dougabako.com/inspect/dougabako-inspect-1.1.0.tgz
+npx --no-install dougabako-inspect --demo
+```
+
+## Limits and further reading
+
+- The CLI accepts up to 128 KiB of JSON per request, including any MCP envelope. The response lists up to 30 findings. Check `summary.issueCount` for the total.
+- Checks use supplied text, manifests and measurements. They cannot verify playback, confirm that a listed file exists on disk or guarantee platform acceptance.
+- [Hosted clients](CLIENTS.md) send inputs to Dougabako and require a key. See [OpenAPI](openapi.json) and the [Postman collection](Dougabako.postman_collection.json). Keep keys out of prompts and source code.
+- [Benchmark](benchmark/README.md) compares the size of synthetic captions and JSON reports. Run `node test/overlap.mjs` in the repository to compare overlap detection against 60 reference cases.
+- [Terms](https://dougabako.com/terms/) · [Support](mailto:support@dougabako.com)

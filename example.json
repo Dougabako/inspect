@@ -1,0 +1,16 @@
+{
+  "media": {
+    "durationSec": 60
+  },
+  "subtitles": "1\n00:00:01,000 --> 00:00:03,000\nStart\n\n2\n00:00:02,700 --> 00:00:05,000\nNext",
+  "description": "00:00 Intro\n00:24 Demo\n00:51 Recap",
+  "delivery": {
+    "required": [
+      "cut.mp4",
+      "cover.jpg"
+    ],
+    "present": [
+      "cut.mp4"
+    ]
+  }
+}
