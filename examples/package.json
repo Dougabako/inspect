@@ -1,0 +1,12 @@
+{
+  "name": "dougabako-inspect-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": { "dougabako-inspect": "1.1.2" },
+  "scripts": {
+    "test": "node --test examples.test.mjs",
+    "demo": "node run.mjs retime intro.srt -250 60 && node run.mjs retime intro.vtt 250 60 && node run.mjs delivery required.json . && node run.mjs chapters chapters.txt 60"
+  }
+}
