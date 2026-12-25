@@ -4,6 +4,10 @@
 
 公開前の動画に使う字幕、概要欄のチャプター、納品リストをまとめて検品します。ローカル版は Node.js **22.12以降**で動作し、追加ライブラリやAPIキーは不要です。
 
+![修正前の字幕の重なり0.3秒、9秒の最終章、カバー画像の不足が、修正後はすべて解消](./inspect-demo.gif)
+
+[修正前](example.json)と[修正後](fixed.json)の検品結果を図にしました。2番目の字幕を0.3秒遅らせ、最終章を1秒早く始め、納品リストに `cover.jpg` を追加すると、指摘は3件から0件になります。
+
 ## npmから試す
 
 [日本語ガイド](https://dougabako.com/developers/) · [npmパッケージ](https://www.npmjs.com/package/dougabako-inspect) · [GitHub](https://github.com/Dougabako/inspect)
