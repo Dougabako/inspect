@@ -1,6 +1,6 @@
 {
   "name": "dougabako-inspect",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Local subtitle timing, chapter checks and video preflight. CLI, MCP server and hosted API clients.",
   "author": "Dougabako",
   "homepage": "https://dougabako.com/en/developers/",
@@ -45,6 +45,15 @@
     "dougabako.py",
     "CLIENTS.md",
     "openapi.json",
-    "Dougabako.postman_collection.json"
-  ]
+    "Dougabako.postman_collection.json",
+    "README.ja.md"
+  ],
+  "mcpName": "com.dougabako/inspect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dougabako/inspect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dougabako/inspect/issues"
+  }
 }

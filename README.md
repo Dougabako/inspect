@@ -4,6 +4,19 @@
 
 Catch overlapping SRT or WebVTT cues, short chapters and missing delivery files before publishing. Run locally as a CLI, a JavaScript module or an MCP server over stdio. The checker needs Node.js **22.12+**, no API key and no dependencies.
 
+## Try it with npm
+
+[npm package](https://www.npmjs.com/package/dougabako-inspect) · [GitHub](https://github.com/Dougabako/inspect)
+
+Run these commands in your project to see one subtitle overlap, one short chapter and one missing file.
+
+```sh
+npm install dougabako-inspect
+npx --no-install dougabako-inspect --demo
+```
+
+For MCP, point your client to the absolute path of `node_modules/dougabako-inspect/dougabako.mjs`. The checks below use the source files.
+
 ## Reproduce three findings
 
 From the repository root or the extracted ZIP, run these commands in a POSIX shell.
@@ -68,17 +81,10 @@ const report = inspectVideo({
 console.log(report.issues.map(issue => issue.code)) // [ 'chapter_short' ]
 ```
 
-For an npm install from the official site, use the versioned archive.
-
-```sh
-npm install --ignore-scripts --no-audit --no-fund https://dougabako.com/inspect/dougabako-inspect-1.1.0.tgz
-npx --no-install dougabako-inspect --demo
-```
-
 ## Limits and further reading
 
 - The CLI accepts up to 128 KiB of JSON per request, including any MCP envelope. The response lists up to 30 findings. Check `summary.issueCount` for the total.
 - Checks use supplied text, manifests and measurements. They cannot verify playback, confirm that a listed file exists on disk or guarantee platform acceptance.
 - [Hosted clients](CLIENTS.md) send inputs to Dougabako and require a key. See [OpenAPI](openapi.json) and the [Postman collection](Dougabako.postman_collection.json). Keep keys out of prompts and source code.
-- [Benchmark](benchmark/README.md) compares the size of synthetic captions and JSON reports. Run `node test/overlap.mjs` in the repository to compare overlap detection against 60 reference cases.
+- [Benchmark](https://github.com/Dougabako/inspect/blob/main/benchmark/README.md) compares the size of synthetic captions and JSON reports. Run `node test/overlap.mjs` in the repository to compare overlap detection against 60 reference cases.
 - [Terms](https://dougabako.com/terms/) · [Support](mailto:support@dougabako.com)

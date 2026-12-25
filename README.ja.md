@@ -4,6 +4,19 @@
 
 公開前の動画に使う字幕、概要欄のチャプター、納品リストをまとめて検品します。ローカル版は Node.js **22.12以降**で動作し、追加ライブラリやAPIキーは不要です。
 
+## npmから試す
+
+[日本語ガイド](https://dougabako.com/developers/) · [npmパッケージ](https://www.npmjs.com/package/dougabako-inspect) · [GitHub](https://github.com/Dougabako/inspect)
+
+プロジェクトのフォルダで次の2行を実行すると、字幕、チャプター、納品リストの指摘を1件ずつ確認できます。
+
+```sh
+npm install dougabako-inspect
+npx --no-install dougabako-inspect --demo --ja
+```
+
+MCPの設定には `node_modules/dougabako-inspect/dougabako.mjs` の絶対パスを使います。以下ではソース一式を使った検証手順を紹介します。
+
 ## 見本の3件を確認する
 
 リポジトリのルートまたはZIPを展開したフォルダで、次のコマンドを実行します。シェルの例は macOS・Linux などの環境向けです。
@@ -73,17 +86,10 @@ const report = inspectVideo({
 console.log(report.issues.map(issue => issue.code)) // [ 'chapter_short' ]
 ```
 
-公式サイトの配布ファイルを使う場合は、npmでも導入できます。
-
-```sh
-npm install --ignore-scripts --no-audit --no-fund https://dougabako.com/inspect/dougabako-inspect-1.1.0.tgz
-npx --no-install dougabako-inspect --demo --ja
-```
-
 ## 判定範囲と関連資料
 
 - CLIの入力はMCPの外枠を含めて1回128 KiBまで。指摘は先頭30件を返します。総数は `summary.issueCount` で確認できます。
 - 指定された本文、リスト、実測値を照合します。動画の再生確認、ファイルの実在確認、投稿先の審査結果の保証はできません。
 - [クラウド版の使い方](CLIENTS.md)・[OpenAPI](openapi.json)・[Postman](Dougabako.postman_collection.json)。クラウド版は入力を動画の道具箱に送信します。キーはコードやプロンプトに書かず、安全に管理してください。
-- [トークン数の測定方法](benchmark/README.md)では合成字幕と検品結果のサイズを比較しています。リポジトリでは `node test/overlap.mjs` で字幕の重なりを60通り検証できます。
+- [トークン数の測定方法](https://github.com/Dougabako/inspect/blob/main/benchmark/README.md)では合成字幕と検品結果のサイズを比較しています。リポジトリでは `node test/overlap.mjs` で字幕の重なりを60通り検証できます。
 - [利用規約](https://dougabako.com/terms/) · [お問い合わせ](mailto:support@dougabako.com)
