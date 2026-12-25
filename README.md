@@ -1,6 +1,6 @@
 # Dougabako Inspect
 
-[日本語](README.ja.md) · [Developer guide](https://dougabako.com/en/developers/) · [Download ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
+[日本語](https://github.com/Dougabako/inspect/blob/main/README.ja.md) · [Developer guide](https://dougabako.com/en/developers/?utm_source=github&utm_medium=referral&utm_campaign=inspect_docs) · [Download ZIP](https://dougabako.com/inspect/Dougabako-Inspect.zip)
 
 Catch overlapping SRT or WebVTT cues, short chapters and missing delivery files before publishing. Run locally as a CLI, a JavaScript module or an MCP server over stdio. The checker needs Node.js **22.12+**, no API key and no dependencies.
 
@@ -16,6 +16,24 @@ npx --no-install dougabako-inspect --demo
 ```
 
 For MCP, point your client to the absolute path of `node_modules/dougabako-inspect/dougabako.mjs`. The checks below use the source files.
+
+## Check an SRT string locally
+
+Save this as `check.mjs` and run `node check.mjs` after installing the package. The second cue starts one second before the first ends. Line 6 is its timestamp, not its cue number.
+
+```js
+import { inspectVideo } from 'dougabako-inspect'
+
+const subtitles = [
+  '1', '00:00:00,000 --> 00:00:03,000', 'A', '',
+  '2', '00:00:02,000 --> 00:00:04,000', 'B'
+].join('\n')
+const { issues } = inspectVideo({ subtitles })
+console.log(issues.map(({ code, line }) => [code, line]))
+// [ [ 'subtitle_overlap', 6 ] ]
+```
+
+See the Japanese walkthroughs on [Zenn (60 overlap cases)](https://zenn.dev/dougabako/articles/srt-overlap-max-end) and [Qiita (why a 250 ms shift preserves overlaps)](https://qiita.com/ship_ifitworks/items/ed05b870b6efb8dc2b48).
 
 ## Reproduce three findings
 
