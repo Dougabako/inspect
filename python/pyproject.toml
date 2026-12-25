@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dougabako-inspect"
+version = "1.0.0"
+description = "Check subtitles, chapters and delivery lists or shift SRT and WebVTT cues with the hosted Dougabako API."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Dougabako" }]
+keywords = ["subtitles", "srt", "webvtt", "video", "chapters"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://dougabako.com/en/developers/#api"
+Documentation = "https://dougabako.com/developers/#api"
+Source = "https://github.com/Dougabako/inspect"
+Issues = "https://github.com/Dougabako/inspect/issues"
+Changelog = "https://github.com/Dougabako/inspect/commits/main/dougabako.py"
+
+[tool.setuptools]
+py-modules = ["dougabako"]
+include-package-data = false
